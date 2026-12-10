@@ -1,0 +1,35 @@
+{
+ "format": 2,
+ "id": "yum_asia_sakura",
+ "aliases": [],
+ "name": "Rice cooker",
+ "manufacturer": "Yum Asia",
+ "model": "Sakura",
+ "sound": "End of cookin",
+ "description": "5 beeps after finished cooking. Alarm sets after third.",
+ "sample_rate": 16000,
+ "n_fft": 512,
+ "hop": 256,
+ "bin_lo": 96,
+ "bin_hi": 163,
+ "frames": 41,
+ "bins": 68,
+ "data_int8_b64": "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",
+ "detection": {
+  "threshold": 0.52,
+  "near_threshold": 0.32,
+  "min_repetitions": 3,
+  "period_s": 1,
+  "period_tolerance_s": 0.1,
+  "refractory_s": 0.6,
+  "release_s": 3
+ },
+ "provenance": {
+  "n_examples": 5,
+  "tested_against": [
+   "Real appliance sound after finished cooking"
+  ],
+  "validation": "Single appliance",
+  "notes": ""
+ }
+}
