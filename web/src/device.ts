@@ -294,6 +294,7 @@ export function buildDeviceYaml(dev: DeviceSettings, presets: YamlPreset[], reco
   L.push("external_components:");
   L.push("  - source: github://gl0wa/esphome-alarm-sound-detector@main");
   L.push(`    components: [alarm_sound_detector${recording ? ", capture_server" : ""}]`);
+  L.push("    refresh: 0s   # fetch the latest component and presets on every build");
   L.push("");
   L.push("logger:");
   L.push("  level: INFO");

@@ -239,7 +239,10 @@ def resolve_template(ref: str, config_dir: str | Path) -> dict:
         known = sorted(mapping)
         hint = f" (known: {', '.join(known)})" if known else ""
         raise PresetError(f"Unknown template {ref!r}{hint}. Use a preset id, "
-                          f"an alias, or a path to a JSON file.")
+                          f"an alias, or a path to a JSON file. If the preset "
+                          f"was added recently, set 'refresh: 0s' under "
+                          f"external_components: ESPHome reuses its downloaded "
+                          f"copy of this component for a day by default.")
     base = Path(config_dir) if config_dir else Path.cwd()
     candidate = p if p.is_absolute() else (base / p)
     if not candidate.is_file():

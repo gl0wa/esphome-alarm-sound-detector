@@ -374,7 +374,8 @@ with `--ready ID` (Path A), `--recording` (Path C, temporary) or
   [home_assistant.md](home_assistant.md).
 
 The YAML uses `external_components: github://gl0wa/esphome-alarm-sound-detector@main`,
-so ESPHome downloads the component when building. A preset made with `asd tune`
+so ESPHome downloads the component when building (`refresh: 0s` makes it fetch the
+latest version every time, so newly added presets are found). A preset made with `asd tune`
 is embedded inline in the YAML; no extra files are needed.
 
 ---
