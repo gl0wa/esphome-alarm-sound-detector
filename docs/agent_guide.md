@@ -392,7 +392,7 @@ asd tune --labels labels.json --out <id>.json --id bosch_serie6_dishwasher_end \
 ```
 
 then open a pull request adding it to `components/alarm_sound_detector/presets/`
-(the maintainers regenerate `index.json`), or an issue with the file attached.
+(the catalog index updates itself after merge), or an issue with the file attached.
 Never attach recordings. Checks: `python tools/presets/validate.py <file>`.
 
 ---

@@ -41,6 +41,10 @@ jobs:
           echo "PATH=$PATH" >> "$GITHUB_ENV"
           echo "EMSDK=$EMSDK" >> "$GITHUB_ENV"
           emcc --version | head -1
+      # The catalog index is regenerated here too, so a new preset shows up in the
+      # studio (and asd) right away, even before the catalog commit lands.
+      - name: Regenerate the preset catalog
+        run: python3 tools/presets/build_index.py
       - name: Build site
         working-directory: web
         run: |
