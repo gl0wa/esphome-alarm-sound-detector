@@ -114,6 +114,7 @@ The essential part:
 external_components:
   - source: github://gl0wa/esphome-alarm-sound-detector@main
     components: [alarm_sound_detector]
+    refresh: 0s   # fetch the latest component and presets on every build
 
 alarm_sound_detector:
   - id: tm6

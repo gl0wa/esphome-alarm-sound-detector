@@ -130,6 +130,9 @@ CI validates the preset (schema, plausibility, ESPHome load). The catalog index
 (`index.json`, used by the studio and `asd`) and the README preset table are
 regenerated automatically once the preset reaches `main` — no need to run
 `tools/presets/build_index.py` yourself (you may, to preview).
+Devices can then use it as `template: <id>`. Their YAML needs `refresh: 0s` under
+`external_components` (the studio and `asd` add it); without it ESPHome keeps a
+downloaded copy for a day and reports `Unknown template` for a just-added preset.
 
 ## Reference (the same pipeline as shell tools)
 

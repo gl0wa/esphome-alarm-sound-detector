@@ -30,6 +30,7 @@ describe("device settings", () => {
     const y = buildDeviceYaml(dev, [{ id: "tm6", ref: "vorwerk_thermomix_tm6_alarm" }], false);
     expect(y).toContain("github://gl0wa/esphome-alarm-sound-detector@main");
     expect(y).toContain("components: [alarm_sound_detector]");
+    expect(y).toContain("refresh: 0s");
     expect(y).not.toContain("capture_server");
     expect(y).toContain("ssid: !secret wifi_ssid");
     expect(y).toContain("password: !secret wifi_password");
