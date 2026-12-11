@@ -136,6 +136,7 @@ All options: [component reference](components/alarm_sound_detector/README.md).
 <!-- presets:start -->
 | Preset | Appliance | Sound | Validation |
 |---|---|---|---|
+| `ninja_crispi_airfryer` | Ninja Crispi FN101 | Beginning and end of cooking | One appliance |
 | `vorwerk_thermomix_tm6_alarm` (alias `thermomix_tm6`) | Vorwerk Thermomix TM6 | end-of-step chime | single household, one TM6, one volume |
 | `yum_asia_sakura` | Yum Asia Sakura | End of cookin | Single appliance |
 <!-- presets:end -->

@@ -1,6 +1,18 @@
 {
  "presets": [
   {
+   "id": "ninja_crispi_airfryer",
+   "aliases": [],
+   "name": "Ninja Crispi FN101 Beginning and end of cooking",
+   "manufacturer": "Ninja",
+   "model": "Crispi FN101",
+   "sound": "Beginning and end of cooking",
+   "band": "2906.25-4937.5 Hz (bins 93..158)",
+   "duration_s": 0.496,
+   "mode": "single (min_rep 1)",
+   "validation": "One appliance"
+  },
+  {
    "id": "vorwerk_thermomix_tm6_alarm",
    "aliases": [
     "thermomix_tm6"
