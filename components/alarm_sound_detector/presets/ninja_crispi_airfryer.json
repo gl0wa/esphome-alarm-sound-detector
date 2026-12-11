@@ -1,0 +1,35 @@
+{
+ "format": 2,
+ "id": "ninja_crispi_airfryer",
+ "aliases": [],
+ "name": "Ninja Crispi FN101 Beginning and end of cooking",
+ "manufacturer": "Ninja",
+ "model": "Crispi FN101",
+ "sound": "Beginning and end of cooking",
+ "description": "For this model beginning and end of cooking has the same sound, so it might be less useful.",
+ "sample_rate": 16000,
+ "n_fft": 512,
+ "hop": 256,
+ "bin_lo": 93,
+ "bin_hi": 158,
+ "frames": 31,
+ "bins": 66,
+ "data_int8_b64": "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",
+ "detection": {
+  "threshold": 0.72,
+  "near_threshold": 0.52,
+  "min_repetitions": 1,
+  "period_s": null,
+  "period_tolerance_s": 0.25,
+  "refractory_s": 1,
+  "release_s": 3
+ },
+ "provenance": {
+  "n_examples": 1,
+  "tested_against": [
+   "Real appliance"
+  ],
+  "validation": "One appliance",
+  "notes": "This is first preset uploaded directly from phone to test end to end without use of computer"
+ }
+}
