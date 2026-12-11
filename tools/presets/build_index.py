@@ -90,6 +90,31 @@ def build_index() -> list[dict]:
     return entries
 
 
+README_PATH = PRESETS_DIR.parents[2] / "README.md"
+README_START, README_END = "<!-- presets:start -->", "<!-- presets:end -->"
+
+
+def readme_table(entries: list[dict]) -> str:
+    """The README's preset table (between the presets:start/end markers)."""
+    esc = lambda t: str(t).replace("|", "\\|")
+    rows = ["| Preset | Appliance | Sound | Validation |", "|---|---|---|---|"]
+    for e in sorted(entries, key=lambda e: (e["manufacturer"].lower(), e["model"].lower())):
+        alias = f" (alias `{'`, `'.join(e['aliases'])}`)" if e["aliases"] else ""
+        rows.append(f"| `{e['id']}`{alias} | {esc(e['manufacturer'])} {esc(e['model'])} | "
+                    f"{esc(e['sound'])} | {esc(e['validation'])} |")
+    return "\n".join(rows)
+
+
+def readme_with_table(entries: list[dict]) -> str | None:
+    if not README_PATH.is_file():
+        return None
+    text = README_PATH.read_text()
+    a, b = text.find(README_START), text.find(README_END)
+    if a < 0 or b < a:
+        return None
+    return text[: a + len(README_START)] + "\n" + readme_table(entries) + "\n" + text[b:]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -97,14 +122,23 @@ def main() -> None:
     entries = build_index()
     doc = {"presets": entries}
     text = json.dumps(doc, indent=1) + "\n"
+    readme = readme_with_table(entries)
     if a.check:
+        stale = []
         if not INDEX_PATH.is_file() or INDEX_PATH.read_text() != text:
-            print(f"{INDEX_PATH} is out of date; run tools/presets/build_index.py")
+            stale.append(str(INDEX_PATH))
+        if readme is not None and README_PATH.read_text() != readme:
+            stale.append(f"{README_PATH} (preset table)")
+        if stale:
+            print(f"out of date: {', '.join(stale)}; run tools/presets/build_index.py")
             sys.exit(1)
         print(f"{INDEX_PATH} is up to date ({len(entries)} preset(s)).")
     else:
         INDEX_PATH.write_text(text)
         print(f"wrote {INDEX_PATH} ({len(entries)} preset(s))")
+        if readme is not None and README_PATH.read_text() != readme:
+            README_PATH.write_text(readme)
+            print(f"updated the preset table in {README_PATH}")
 
 
 if __name__ == "__main__":

@@ -26,7 +26,9 @@ Format v1 template files (no `detection` block) keep
 loading with the original TM6 defaults; new presets must be v2.
 
 `index.json` is the machine-readable catalog (id, aliases, band, duration,
-periodic/single mode, validation). It is generated — do not edit it:
+periodic/single mode, validation). It is generated — do not edit it. The
+"Update preset catalog" workflow regenerates it (and the preset table in the
+top-level README) automatically whenever a preset reaches `main`; to preview:
 
 ```sh
 python3 tools/presets/build_index.py [--check]
@@ -56,8 +58,7 @@ validating.
    detected with margin above the max score outside alarms, then re-emit the
    JSON with the tuned values.
 4. Add `aliases` if the sound already has a name users know, fill in
-   `provenance`, run `tools/presets/build_index.py`, and add the preset +
-   index to the same commit.
+   `provenance`, and add the preset (the catalog index updates itself after merge).
 
 ## Automated checks
 
@@ -69,8 +70,10 @@ Every push and pull request runs the **Preset validation** CI job:
    consistency (`release_s` > `period_s`, `refractory_s` < `period_s`,
    tolerance < period/2). Problems appear as annotations on the pull request;
    thin provenance (fewer than 3 examples, no `tested_against`) only warns.
-2. `python tools/presets/build_index.py --check` — `index.json` is up to date
-   (maintainers regenerate it if a contribution doesn't).
+2. `python tools/presets/build_index.py --check` — only a warning if
+   `index.json` / the README table are stale: they are regenerated and committed
+   automatically once the preset reaches `main`, and the site build regenerates
+   the index itself.
 3. `tools/presets/check_esphome.sh` — every preset loads through ESPHome's own
    config validation, using the example device configuration.
 

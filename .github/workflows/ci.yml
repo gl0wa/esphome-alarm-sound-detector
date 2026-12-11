@@ -18,6 +18,10 @@ jobs:
           python-version: "3.13"
       - name: Install Python dependencies
         run: pip install -r tools/requirements.txt "esphome==2026.11.0"
+      # A newly added preset may arrive before its catalog commit (see the
+      # "Update preset catalog" workflow): test against the regenerated catalog.
+      - name: Regenerate the preset catalog
+        run: python tools/presets/build_index.py
       - name: Unit, protocol, preset and C++/Python equivalence tests
         run: python -m pytest -q
 
@@ -33,12 +37,12 @@ jobs:
         run: pip install -r tools/requirements.txt "esphome==2026.11.0"
       - name: Schema, consistency and plausibility checks
         run: python tools/presets/validate.py
+      # Not an error: the "Update preset catalog" workflow regenerates index.json
+      # and the README table after the preset reaches main.
       - name: Catalog index is up to date
         run: |
-          python tools/presets/build_index.py --check || {
-            echo "::error file=components/alarm_sound_detector/presets/index.json::The preset catalog is out of date. Run: python tools/presets/build_index.py and commit index.json (maintainers can do this for you)."
-            exit 1
-          }
+          python tools/presets/build_index.py --check || \
+            echo "::warning file=components/alarm_sound_detector/presets/index.json::The preset catalog (index.json, README table) will be regenerated automatically once this reaches main."
       - name: Every preset loads in ESPHome
         run: tools/presets/check_esphome.sh
 

@@ -177,7 +177,7 @@ export function renderExport(root: HTMLElement, s: State, refresh: () => void, d
     button(li4, "Copy description", async () => {
       try { await navigator.clipboard.writeText(prText()); msg.textContent = " Copied."; } catch { msg.textContent = " Copy failed."; }
     });
-    h("li", "", ol, "A maintainer reviews it, regenerates the catalog index and merges it. Thanks!");
+    h("li", "", ol, "A maintainer reviews and merges it; the catalog updates automatically and the preset appears in the studio a few minutes later. Thanks!");
     h("pre", "snippet", body, prText());
     const alt = h("p", "note", body, "Not comfortable with pull requests? ");
     const issue = h("a", "", alt, "Open an issue instead") as HTMLAnchorElement;

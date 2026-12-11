@@ -122,9 +122,14 @@ issues/PRs — presets contain no audio, so they are safe to contribute.
 
 1. Copy the JSON to `components/alarm_sound_detector/presets/<id>.json`.
 2. Fill in `provenance` (`tested_against`, `validation`, `notes`).
-3. Run `python3 tools/presets/build_index.py` and commit the preset + `index.json`.
-4. Open a PR with the story: what sound, how recorded, evaluation numbers
+3. Open a PR with the story: what sound, how recorded, evaluation numbers
    (units caught, max background score, confusers checked). No audio attachments.
+   (The studio's "Share it on GitHub" tab does steps 1–3 through GitHub's upload page.)
+
+CI validates the preset (schema, plausibility, ESPHome load). The catalog index
+(`index.json`, used by the studio and `asd`) and the README preset table are
+regenerated automatically once the preset reaches `main` — no need to run
+`tools/presets/build_index.py` yourself (you may, to preview).
 
 ## Reference (the same pipeline as shell tools)
 

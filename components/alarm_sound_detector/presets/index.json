@@ -13,6 +13,18 @@
    "duration_s": 1.296,
    "mode": "periodic 3.125s +- 0.25s, min_rep 2",
    "validation": "single household, one TM6, one volume"
+  },
+  {
+   "id": "yum_asia_sakura",
+   "aliases": [],
+   "name": "Rice cooker",
+   "manufacturer": "Yum Asia",
+   "model": "Sakura",
+   "sound": "End of cookin",
+   "band": "3000-5093.75 Hz (bins 96..163)",
+   "duration_s": 0.656,
+   "mode": "periodic 1s +- 0.1s, min_rep 3",
+   "validation": "Single appliance"
   }
  ]
 }

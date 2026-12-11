@@ -133,12 +133,15 @@ All options: [component reference](components/alarm_sound_detector/README.md).
 
 ## Presets
 
+<!-- presets:start -->
 | Preset | Appliance | Sound | Validation |
 |---|---|---|---|
-| `vorwerk_thermomix_tm6_alarm` (alias `thermomix_tm6`) | Vorwerk Thermomix TM6 | End-of-step / finished chime | One household, one volume setting |
+| `vorwerk_thermomix_tm6_alarm` (alias `thermomix_tm6`) | Vorwerk Thermomix TM6 | end-of-step chime | single household, one TM6, one volume |
+| `yum_asia_sakura` | Yum Asia Sakura | End of cookin | Single appliance |
+<!-- presets:end -->
 
-The catalog is [`components/alarm_sound_detector/presets/`](components/alarm_sound_detector/presets/);
-contributions welcome ([how](docs/preset_authoring.md)).
+The catalog is [`components/alarm_sound_detector/presets/`](components/alarm_sound_detector/presets/)
+(this table is generated from it); contributions welcome ([how](docs/preset_authoring.md)).
 
 ## Home Assistant
 
